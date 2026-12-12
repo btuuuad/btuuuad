@@ -2,18 +2,8 @@
 
 ## Xin chào, mình là Tú 👋
 
-Sinh viên năm 2 ngành **Automotive Software** tại **Đại học Điện lực** (Hà Nội), đến từ Bắc Ninh.
-Mình theo đuổi hướng **phần mềm ô tô**: kiến trúc AUTOSAR, hệ thống nhúng trên ECU, mạng truyền
-thông trong xe (CAN/LIN) và cảm biến thông minh cho an toàn chủ động.
-
-> Building safe automotive software — from embedded firmware on the ECU to intelligent sensing
-> that protects people inside the car.
-
-- 🔭 Đang phát triển **[Angel Eye](https://github.com/btuuuad/angel-eye)** — hệ thống phát hiện trẻ em,
-  thú cưng bị bỏ quên trong ô tô bằng radar mmWave 60GHz, AI âm thanh tại biên và cảm biến CO2/nhiệt độ
-- 🌱 Đang học sâu: **AUTOSAR Classic** (BSW, RTE, SWC), CAN bus, chẩn đoán UDS, nền tảng ISO 26262
-- 🎯 Mục tiêu: trở thành kỹ sư phần mềm ô tô; IELTS 6.0–6.5 để đọc tài liệu kỹ thuật và làm việc quốc tế
-- 💬 Hỏi mình về: embedded C/C++, ESP32, radar cảm biến, TinyML trên thiết bị biên
+Sinh viên ngành **Automotive Software** tại **Đại học Điện lực**.
+Quan tâm đến phần mềm ô tô, hệ thống nhúng và cảm biến thông minh.
 
 ## Lĩnh vực chuyên môn
 
