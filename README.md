@@ -62,6 +62,7 @@ chặt chẽ và log chuỗi băm không thể sửa. Lộ trình prototype M1�
 ## Kết nối
 
 [![Facebook](https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/chu.anh.tu.496416)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/_chuanhtu/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/btuuuad)
 
 ## Thống kê GitHub
