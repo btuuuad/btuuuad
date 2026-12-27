@@ -9,13 +9,6 @@
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/_chuanhtu/)
 [![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/693362176009830481)
 
-Mình học Công nghệ ô tô với chương trình thiên về cơ khí, và đang tự bắc cầu sang
-phần mềm: lập trình C nhúng, vi điều khiển, mạng CAN/LIN, kiến trúc ECU và AUTOSAR.
-Mục tiêu dài hạn là **AI chạy ngay trên chip trong xe** — hệ thống cảm biến đủ thông
-minh để bảo vệ con người, đủ tiết kiệm điện để sống trên ắc quy 12 V, và đủ tin cậy
-để không báo động giả. Lợi thế của mình là hiểu cái xe thật vận hành ra sao, từ động
-cơ, hệ thống điện tới chẩn đoán, rồi viết phần mềm cho chính phần cứng đó.
-
 ---
 
 ## Dự án nổi bật: ANGEL-EYE VMAX
@@ -107,17 +100,6 @@ tích an toàn, đạo đức nằm trong [repo angel-eye](https://github.com/bt
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-
-## Lộ trình học tập
-
-- [x] Nền tảng ô tô: kết cấu, động cơ, trang bị điện, chẩn đoán
-- [ ] C/C++ nhúng vững: con trỏ, toán tử bit, struct, OOP
-- [ ] Vi điều khiển và CAN/LIN thực hành: phân tích khung, ghi log bus
-- [ ] AUTOSAR Classic: BSW, RTE, SWC và quy trình cấu hình
-- [ ] Chẩn đoán UDS và nền tảng ISO 26262
-- [ ] AI nhúng: xử lý tín hiệu, TinyML, tối ưu mô hình cho chip
-- [ ] Hoàn thành prototype Angel Eye M1–M4 với số liệu đo thật
-- [ ] IELTS 6.0–6.5
 
 ## Thống kê GitHub
 
