@@ -13,17 +13,19 @@
 
 ## Dự án nổi bật: ANGEL-EYE VMAX
 
-### [Angel Eye — phát hiện và bảo vệ trẻ em, thú cưng bị bỏ quên trong ô tô](https://github.com/btuuuad/angel-eye)
+### [Angel Eye — hệ thống giám sát sự sống trong cabin xe đỗ](https://github.com/btuuuad/angel-eye)
 
 [![Angel Eye animation](https://raw.githubusercontent.com/btuuuad/angel-eye/main/assets/angel-eye-animation.svg)](https://github.com/btuuuad/angel-eye)
 
-Mỗi năm vẫn có trẻ em và thú cưng tử vong vì bị bỏ quên trong ô tô đỗ nóng. Trường
-hợp nguy hiểm nhất cũng là trường hợp khó phát hiện nhất: **đứa trẻ đang ngủ yên,
-phủ chăn, không khóc, không cử động**. Camera không nhìn xuyên chăn được, cảm biến
-chuyển động bỏ sót cơ thể bất động, và nhắc nhở theo lịch sử mở cửa thì chỉ là suy
-đoán. Từ 2023, Euro NCAP đã chấm điểm tính năng phát hiện trẻ trong xe (Child
-Presence Detection) và ưu tiên cảm biến trực tiếp đo được sự sống. ANGEL-EYE được
-thiết kế đúng cho khoảng trống đó.
+Mỗi năm vẫn có trẻ em và thú cưng tử vong vì bị bỏ quên trong ô tô đỗ nóng; bên
+cạnh đó là người lớn ngủ/ngất trong xe đóng kín — sốc nhiệt, ngộ độc CO khi nổ máy
+chạy điều hòa rồi ngủ — và người già, người bệnh ở lại trong xe. Trường hợp nguy
+hiểm nhất cũng là trường hợp khó phát hiện nhất: **nạn nhân đang ngủ yên, phủ chăn,
+không khóc, không cử động**. Camera không nhìn xuyên chăn được, cảm biến chuyển
+động bỏ sót cơ thể bất động, và nhắc nhở theo lịch sử mở cửa thì chỉ là suy đoán.
+Từ 2023, Euro NCAP đã chấm điểm tính năng phát hiện trẻ trong xe (Child Presence
+Detection) và ưu tiên cảm biến trực tiếp đo được sự sống. ANGEL-EYE là thiết bị gắn
+thêm được thiết kế đúng cho khoảng trống đó.
 
 ### Nguyên lý hoạt động
 
@@ -33,7 +35,7 @@ lập**, mỗi nguồn đo một dấu hiệu sống khác nhau, rồi mới ra 
 | Nguồn bằng chứng | Nguyên lý | Vì sao cần |
 |---|---|---|
 | **Radar mmWave 60 GHz** | Sóng radar phản xạ từ lồng ngực; chuyển động lên xuống vài milimét khi thở tạo ra dịch pha đo được, xuyên qua chăn áo | Xác nhận sự sống ngay cả khi nạn nhân ngủ im lặng, không cần ánh sáng, không ghi hình nên riêng tư |
-| **AI âm thanh tại chỗ (TinyML)** | Micro thu âm, mô hình học máy chạy ngay trên chip phân loại tiếng khóc, tiếng sủa với tiếng ồn môi trường | Nhận diện nhanh khi nạn nhân thức và kêu; âm thanh xử lý tại chỗ, không gửi bản ghi lên đám mây |
+| **AI âm thanh tại chỗ (TinyML)** | Micro thu âm, mô hình học máy chạy ngay trên chip phân loại tiếng khóc, tiếng sủa, tiếng kêu cứu với tiếng ồn môi trường | Nhận diện nhanh khi nạn nhân thức và kêu; âm thanh xử lý tại chỗ, không gửi bản ghi lên đám mây |
 | **CO2 và nhiệt độ cabin** | Cơ thể sống thở ra CO2 làm nồng độ trong cabin kín tăng dần; nhiệt độ leo thang cho biết mức nguy hiểm | Xác nhận chéo độc lập, chống báo động giả do túi xách hay thú nhồi bông bị radar nhìn nhầm |
 
 Ba nguồn được hợp nhất thành **điểm tin cậy**. Chỉ khi bằng chứng đủ mạnh và kéo dài,
@@ -56,9 +58,10 @@ Ba nguyên tắc kỹ thuật xuyên suốt dự án:
 - **Thà báo giả còn hơn bỏ sót.** Bỏ sót một đứa trẻ là thảm họa; báo giả vài lần là
   phiền. Ngưỡng phát hiện được đặt theo đúng thứ tự ưu tiên đó, và mục tiêu thiết kế
   là báo giả dưới 1 lần/tháng.
-- **Sống được trên ắc quy.** Xe đỗ tắt máy là lúc hệ thống phải hoạt động, nên điện
-  năng là ràng buộc số một: dòng chờ mục tiêu vài mA tới vài chục mA, radar chạy theo
-  chu kỳ duty cycle thay vì quét liên tục.
+- **Nguồn điện độc lập, không dùng ắc quy xe.** Xe đỗ tắt máy là lúc hệ thống phải
+  hoạt động, nên điện năng là ràng buộc số một: tấm pin mặt trời nhỏ nạp pin lưu trữ
+  LiFePO4 riêng, radar quét theo chu kỳ rồi ngủ sâu, không gây hết bình và không can
+  thiệp hệ điện của xe.
 - **Mọi sự kiện đều có bằng chứng.** Log chuỗi băm (hash-chain) ghi lại toàn bộ quá
   trình phát hiện và leo thang, sửa một dòng là đứt chuỗi, nên không ai xóa được dấu
   vết sau sự cố.
@@ -68,7 +71,7 @@ Ba nguyên tắc kỹ thuật xuyên suốt dự án:
 Dự án ở giai đoạn prototype, lộ trình bốn mốc đo thật chứ không dừng ở ý tưởng:
 **M1** đo nhịp thở qua chăn bằng radar và báo cáo độ trễ, khoảng cách tin cậy;
 **M2** hợp nhất ba nguồn, phân biệt vật vô tri; **M3** thang leo thang cảnh báo,
-thông báo điện thoại và log chuỗi băm; **M4** đo dòng chờ và tối ưu điện năng.
+thông báo điện thoại và log chuỗi băm; **M4** đo công suất, tối ưu chu kỳ quét và nguồn pin mặt trời + LiFePO4 trên xe thật.
 Kinh phí linh kiện prototype khoảng 1,81 triệu đồng, nền tảng ESP32-S3, firmware
 C/C++ với PlatformIO. Toàn bộ đề xuất, kiến trúc, BOM, kế hoạch kiểm thử và phân
 tích an toàn, đạo đức nằm trong [repo angel-eye](https://github.com/btuuuad/angel-eye).
