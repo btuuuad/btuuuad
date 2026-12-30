@@ -15,6 +15,8 @@
 
 ### [Angel Eye — hệ thống giám sát sự sống trong cabin xe đỗ](https://github.com/btuuuad/angel-eye)
 
+> 📄 **[Tài liệu dự án chi tiết (13 mục, cập nhật 30/12/2026)](https://github.com/btuuuad/angel-eye/blob/main/docs/du-an-chi-tiet.md)** — phạm vi mới: không chỉ trẻ em, thú cưng bị bỏ quên mà cả người lớn ngủ/ngất trong xe đóng kín (sốc nhiệt, ngộ độc CO), cấp nguồn bằng pin mặt trời + pin lưu trữ LiFePO4 riêng, không dùng ắc quy xe.
+
 [![Angel Eye animation](https://raw.githubusercontent.com/btuuuad/angel-eye/main/assets/angel-eye-animation.svg)](https://github.com/btuuuad/angel-eye)
 
 Mỗi năm vẫn có trẻ em và thú cưng tử vong vì bị bỏ quên trong ô tô đỗ nóng; bên
