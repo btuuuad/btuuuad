@@ -11,72 +11,79 @@
 
 ---
 
-## Dự án nổi bật: ANGEL-EYE VMAX
+## 🚨 Dự án nổi bật: ANGEL-EYE VMAX
 
-### [Angel Eye — hệ thống giám sát sự sống trong cabin xe đỗ](https://github.com/btuuuad/angel-eye)
-
-> 📄 **[Tài liệu dự án chi tiết (13 mục, cập nhật 30/12/2026)](https://github.com/btuuuad/angel-eye/blob/main/docs/du-an-chi-tiet.md)** — phạm vi mới: không chỉ trẻ em, thú cưng bị bỏ quên mà cả người lớn ngủ/ngất trong xe đóng kín (sốc nhiệt, ngộ độc CO), cấp nguồn bằng pin mặt trời + pin lưu trữ LiFePO4 riêng, không dùng ắc quy xe.
+### [ANGEL-EYE — Con mắt canh sự sống trong cabin xe đỗ](https://github.com/btuuuad/angel-eye)
 
 [![Angel Eye animation](https://raw.githubusercontent.com/btuuuad/angel-eye/main/assets/angel-eye-animation.svg)](https://github.com/btuuuad/angel-eye)
 
-Mỗi năm vẫn có trẻ em và thú cưng tử vong vì bị bỏ quên trong ô tô đỗ nóng; bên
-cạnh đó là người lớn ngủ/ngất trong xe đóng kín — sốc nhiệt, ngộ độc CO khi nổ máy
-chạy điều hòa rồi ngủ — và người già, người bệnh ở lại trong xe. Trường hợp nguy
-hiểm nhất cũng là trường hợp khó phát hiện nhất: **nạn nhân đang ngủ yên, phủ chăn,
-không khóc, không cử động**. Camera không nhìn xuyên chăn được, cảm biến chuyển
-động bỏ sót cơ thể bất động, và nhắc nhở theo lịch sử mở cửa thì chỉ là suy đoán.
-Từ 2023, Euro NCAP đã chấm điểm tính năng phát hiện trẻ trong xe (Child Presence
-Detection) và ưu tiên cảm biến trực tiếp đo được sự sống. ANGEL-EYE là thiết bị gắn
-thêm được thiết kế đúng cho khoảng trống đó.
+> **Một đứa trẻ ngủ quên dưới chăn. Một người lớn ngất trong xe đóng kín. Không tiếng khóc, không cử động — ai sẽ biết?**
+> ANGEL-EYE được thiết kế để biết.
 
-### Nguyên lý hoạt động
+Mỗi năm vẫn có trẻ em và thú cưng tử vong vì bị bỏ quên trong ô tô đỗ nóng.
+Bên cạnh đó là người lớn ngủ/ngất trong xe đóng kín — tài xế nghỉ trong cabin,
+người say ngủ gục, nạn nhân **sốc nhiệt** hoặc **ngộ độc CO** khi nổ máy chạy
+điều hòa rồi ngủ — và người già, người bệnh ở lại trong xe chờ người nhà.
+Điểm chung: nạn nhân không tự thoát ra, không tự kêu cứu được. Camera không
+nhìn xuyên chăn, cảm biến chuyển động bỏ sót cơ thể bất động, nhắc nhở theo
+lịch sử mở cửa chỉ là suy đoán. Từ 2023, Euro NCAP đã chấm điểm tính năng
+phát hiện trẻ trong xe (Child Presence Detection) và ưu tiên cảm biến đo trực
+tiếp sự sống — nhưng phần lớn xe đang lưu hành tại Việt Nam không có tính năng
+này. **ANGEL-EYE là thiết bị gắn thêm lấp đúng khoảng trống đó**: xe cũ, xe
+dịch vụ, xe đưa đón học sinh, đội xe.
 
-Hệ thống không tin vào một cảm biến duy nhất. Nó hợp nhất **ba nguồn bằng chứng độc
-lập**, mỗi nguồn đo một dấu hiệu sống khác nhau, rồi mới ra quyết định:
+📄 **[Tài liệu dự án chi tiết — 13 mục, cập nhật 30/12/2026](https://github.com/btuuuad/angel-eye/blob/main/docs/du-an-chi-tiet.md)**
+💻 **[Firmware M1 — code thật, chạy giả lập không cần phần cứng](https://github.com/btuuuad/angel-eye/tree/main/firmware)**
+
+### Nguyên lý: không tin một cảm biến duy nhất
+
+Ba nguồn bằng chứng độc lập, mỗi nguồn đo một dấu hiệu sống khác nhau,
+hợp nhất thành **điểm tin cậy** rồi mới quyết định:
 
 | Nguồn bằng chứng | Nguyên lý | Vì sao cần |
 |---|---|---|
-| **Radar mmWave 60 GHz** | Sóng radar phản xạ từ lồng ngực; chuyển động lên xuống vài milimét khi thở tạo ra dịch pha đo được, xuyên qua chăn áo | Xác nhận sự sống ngay cả khi nạn nhân ngủ im lặng, không cần ánh sáng, không ghi hình nên riêng tư |
-| **AI âm thanh tại chỗ (TinyML)** | Micro thu âm, mô hình học máy chạy ngay trên chip phân loại tiếng khóc, tiếng sủa, tiếng kêu cứu với tiếng ồn môi trường | Nhận diện nhanh khi nạn nhân thức và kêu; âm thanh xử lý tại chỗ, không gửi bản ghi lên đám mây |
-| **CO2 và nhiệt độ cabin** | Cơ thể sống thở ra CO2 làm nồng độ trong cabin kín tăng dần; nhiệt độ leo thang cho biết mức nguy hiểm | Xác nhận chéo độc lập, chống báo động giả do túi xách hay thú nhồi bông bị radar nhìn nhầm |
-
-Ba nguồn được hợp nhất thành **điểm tin cậy**. Chỉ khi bằng chứng đủ mạnh và kéo dài,
-hệ thống mới leo thang cảnh báo theo từng nấc, không nhảy thẳng tới hành động nguy hiểm:
+| **Radar mmWave 60 GHz** | Sóng radar phản xạ từ lồng ngực; chuyển động vài milimét khi thở tạo dịch pha đo được, **xuyên qua chăn áo** | Bắt được nạn nhân ngủ im lặng, không cần ánh sáng, không ghi hình nên riêng tư |
+| **AI âm thanh tại chỗ (TinyML)** | Micro thu âm, mô hình học máy chạy ngay trên chip phân loại tiếng khóc, tiếng sủa, tiếng kêu cứu | Nhận diện nhanh khi nạn nhân thức và kêu; xử lý tại chỗ, không gửi bản ghi lên đám mây |
+| **CO2 + nhiệt độ cabin** | Hơi thở làm CO2 trong cabin kín tăng dần; nhiệt độ leo thang cho biết mức nguy hiểm | Xác nhận chéo độc lập, chống báo giả do túi xách hay thú nhồi bông |
 
 ```mermaid
 flowchart LR
     R[Radar mmWave 60GHz<br/>nhịp thở xuyên chăn] --> F[Hợp nhất bằng chứng<br/>điểm tin cậy]
-    A[Micro + TinyML<br/>khóc / sủa / ồn] --> F
+    A[Micro + TinyML<br/>khóc / sủa / kêu cứu] --> F
     C[CO2 + nhiệt độ<br/>xác nhận chéo] --> F
     F --> S[Máy trạng thái<br/>thang leo thang]
     S --> N1[Nấc 1: nhắc chủ xe<br/>thông báo điện thoại]
-    S --> N2[Nấc 2: cảnh báo tại xe<br/>còi, đèn, kính, quạt qua CAN]
+    S --> N2[Nấc 2: cảnh báo tại xe<br/>còi, đèn, kính, quạt]
     S --> N3[Nấc 3: giải cứu chủ động<br/>chỉ khi đủ điều kiện an toàn]
-    S --> L[Log chuỗi băm<br/>không thể sửa]
+    S --> L[Log chuỗi băm SHA-256<br/>không thể sửa]
 ```
 
-Ba nguyên tắc kỹ thuật xuyên suốt dự án:
+### Ba nguyên tắc kỹ thuật
 
-- **Thà báo giả còn hơn bỏ sót.** Bỏ sót một đứa trẻ là thảm họa; báo giả vài lần là
-  phiền. Ngưỡng phát hiện được đặt theo đúng thứ tự ưu tiên đó, và mục tiêu thiết kế
-  là báo giả dưới 1 lần/tháng.
-- **Nguồn điện độc lập, không dùng ắc quy xe.** Xe đỗ tắt máy là lúc hệ thống phải
-  hoạt động, nên điện năng là ràng buộc số một: tấm pin mặt trời nhỏ nạp pin lưu trữ
-  LiFePO4 riêng, radar quét theo chu kỳ rồi ngủ sâu, không gây hết bình và không can
-  thiệp hệ điện của xe.
-- **Mọi sự kiện đều có bằng chứng.** Log chuỗi băm (hash-chain) ghi lại toàn bộ quá
-  trình phát hiện và leo thang, sửa một dòng là đứt chuỗi, nên không ai xóa được dấu
-  vết sau sự cố.
+- **Thà báo giả còn hơn bỏ sót.** Bỏ sót một đứa trẻ là thảm họa; báo giả vài
+  lần là phiền. Ngưỡng phát hiện đặt theo đúng thứ tự ưu tiên đó, mục tiêu
+  thiết kế báo giả dưới 1 lần/tháng.
+- **Nguồn điện độc lập — không dùng ắc quy xe.** Xe đỗ tắt máy là lúc hệ thống
+  phải sống: tấm pin mặt trời nhỏ nạp pin lưu trữ **LiFePO4** riêng, radar
+  quét theo chu kỳ rồi ngủ sâu, pin yếu thì báo trước thay vì im lặng chết.
+  Không gây hết bình, không can thiệp hệ điện của xe.
+- **Mọi sự kiện đều có bằng chứng.** Log chuỗi băm SHA-256 ghi toàn bộ quá
+  trình phát hiện và leo thang; sửa một dòng là đứt chuỗi, không ai xóa được
+  dấu vết sau sự cố.
 
-### Trạng thái và lộ trình
+### Trạng thái prototype — trung thực, đo thật từng mốc
 
-Dự án ở giai đoạn prototype, lộ trình bốn mốc đo thật chứ không dừng ở ý tưởng:
-**M1** đo nhịp thở qua chăn bằng radar và báo cáo độ trễ, khoảng cách tin cậy;
-**M2** hợp nhất ba nguồn, phân biệt vật vô tri; **M3** thang leo thang cảnh báo,
-thông báo điện thoại và log chuỗi băm; **M4** đo công suất, tối ưu chu kỳ quét và nguồn pin mặt trời + LiFePO4 trên xe thật.
-Kinh phí linh kiện prototype khoảng 1,81 triệu đồng, nền tảng ESP32-S3, firmware
-C/C++ với PlatformIO. Toàn bộ đề xuất, kiến trúc, BOM, kế hoạch kiểm thử và phân
-tích an toàn, đạo đức nằm trong [repo angel-eye](https://github.com/btuuuad/angel-eye).
+| Mốc | Nội dung | Trạng thái |
+|---|---|---|
+| **M1** | Radar đo nhịp thở qua chăn; firmware modular ESP32-S3 + chế độ giả lập | 💻 Code đã có, chờ đo phần cứng thật |
+| **M2** | Hợp nhất 3 nguồn, SCD40 + TinyML, phân biệt vật vô tri | ⏳ |
+| **M3** | Thang leo thang, thông báo điện thoại, log chuỗi băm lưu trữ | ⏳ |
+| **M4** | Đo công suất quét/ngủ, pin mặt trời + LiFePO4 trên xe thật | ⏳ |
+
+Kinh phí linh kiện prototype khoảng 1,81 triệu đồng, nền tảng ESP32-S3,
+firmware C++ với PlatformIO. **Mọi con số trong tài liệu là mục tiêu thiết kế,
+chưa phải số đo** — mỗi mốc sẽ thay bằng dữ liệu đo thật trong
+[repo angel-eye](https://github.com/btuuuad/angel-eye).
 
 ---
 
